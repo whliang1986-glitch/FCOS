@@ -1,0 +1,125 @@
+# FCOS 精细化行业分类与跨行业主题标签体系
+# 说明：
+# - tag_type: sector（一级行业） | sub_industry（细分赛道） | theme（跨行业主题）
+# - 同一企业可通过 entity_tags 挂载多个标签，在任意标签视图下均可查看其对应分部信息（segment_note）
+
+version: "1.0"
+
+tags:
+  # --- 1. 半导体与算力产业链 ---
+  - {slug: "semiconductors",      name: "半导体",             tag_type: "sector",       parent: null}
+  - {slug: "ai-accelerators",     name: "AI 算力芯片/GPU",    tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "custom-asic",         name: "定制 ASIC/网络芯片",  tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "cpu-architecture",    name: "CPU 与 IP 授权",     tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "hbm-dram-memory",     name: "DRAM 与 HBM 存储",   tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "nand-hdd-storage",    name: "NAND 与企业级存储",  tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "foundry-cowos",       name: "晶圆代工与先进封装", tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "semicap-equipment",   name: "半导体设备与光刻",   tag_type: "sub_industry", parent: "semiconductors"}
+  - {slug: "analog-embedded",     name: "模拟与嵌入式芯片",   tag_type: "sub_industry", parent: "semiconductors"}
+
+  # --- 2. 云计算、AI 基础设施与软件 ---
+  - {slug: "cloud-ai-infra",      name: "云计算与 AI 基础设施", tag_type: "sector",     parent: null}
+  - {slug: "hyperscalers",        name: "超大规模云厂商",     tag_type: "sub_industry", parent: "cloud-ai-infra"}
+  - {slug: "ai-servers-oem",      name: "AI 服务器与系统集成", tag_type: "sub_industry", parent: "cloud-ai-infra"}
+  - {slug: "datacenter-network",  name: "数据中心高速互联/光通信", tag_type: "sub_industry", parent: "cloud-ai-infra"}
+  - {slug: "datacenter-cooling",  name: "数据中心配电与液冷", tag_type: "sub_industry", parent: "cloud-ai-infra"}
+  - {slug: "enterprise-software", name: "企业级软件与数据库", tag_type: "sub_industry", parent: "cloud-ai-infra"}
+  - {slug: "digital-ads-consumer",name: "数字广告与消费互联网", tag_type: "sub_industry", parent: "cloud-ai-infra"}
+  - {slug: "gaming-interactive",  name: "游戏与互动娱乐",     tag_type: "sub_industry", parent: "cloud-ai-infra"}
+
+  # --- 3. 电力、能源与核能 ---
+  - {slug: "energy-power",        name: "能源与电力",         tag_type: "sector",       parent: null}
+  - {slug: "nuclear-smr",         name: "核电与小型模块化反应堆(SMR)", tag_type: "sub_industry", parent: "energy-power"}
+  - {slug: "power-utilities",     name: "发电与电网公用事业", tag_type: "sub_industry", parent: "energy-power"}
+  - {slug: "grid-epc-equipment",  name: "电网建设与电气设备", tag_type: "sub_industry", parent: "energy-power"}
+  - {slug: "oil-gas-ep",          name: "油气上游开采(E&P)",  tag_type: "sub_industry", parent: "energy-power"}
+  - {slug: "midstream-lng",       name: "油气管道中游与 LNG", tag_type: "sub_industry", parent: "energy-power"}
+  - {slug: "energy-storage-ev",   name: "电动车与储能系统",   tag_type: "sub_industry", parent: "energy-power"}
+
+  # --- 4. 航天、国防与高端制造 ---
+  - {slug: "aerospace-defense",   name: "航天与国防",         tag_type: "sector",       parent: null}
+  - {slug: "space-launch",        name: "商业航天发射",       tag_type: "sub_industry", parent: "aerospace-defense"}
+  - {slug: "satcom-network",      name: "低轨卫星通信",       tag_type: "sub_industry", parent: "aerospace-defense"}
+  - {slug: "defense-prime",       name: "传统国防与军工装备", tag_type: "sub_industry", parent: "aerospace-defense"}
+  - {slug: "industrial-auto",     name: "工业设备与交通",     tag_type: "sector",       parent: null}
+
+  # --- 5. 原材料与关键矿产 ---
+  - {slug: "materials-mining",    name: "原材料与矿业",       tag_type: "sector",       parent: null}
+  - {slug: "copper-electrify",    name: "铜矿与电气化金属",   tag_type: "sub_industry", parent: "materials-mining"}
+  - {slug: "precious-metals",     name: "黄金与贵金属",       tag_type: "sub_industry", parent: "materials-mining"}
+  - {slug: "iron-bulk-mining",    name: "铁矿与综合矿业",     tag_type: "sub_industry", parent: "materials-mining"}
+  - {slug: "rare-earths-strategic", name: "稀土与战略矿产",   tag_type: "sub_industry", parent: "materials-mining"}
+
+  # --- 6. 金融、消费与医疗 ---
+  - {slug: "financials",          name: "金融",               tag_type: "sector",       parent: null}
+  - {slug: "banking-ib",          name: "商业银行与投行",     tag_type: "sub_industry", parent: "financials"}
+  - {slug: "asset-mgmt-alts",     name: "资管、另类与交易所", tag_type: "sub_industry", parent: "financials"}
+  - {slug: "consumer-retail",     name: "必需消费与零售",     tag_type: "sector",       parent: null}
+  - {slug: "healthcare",          name: "医疗健康",           tag_type: "sector",       parent: null}
+  - {slug: "glp1-metabolic",      name: "GLP-1 与代谢疾病药物", tag_type: "sub_industry", parent: "healthcare"}
+
+  # --- 7. 跨行业核心投资主题（Theme） ---
+  - {slug: "theme-ai-capex",      name: "主题：AI 资本开支链", tag_type: "theme",       parent: null}
+  - {slug: "theme-ai-power",      name: "主题：AI 数据中心电力瓶颈", tag_type: "theme", parent: null}
+  - {slug: "theme-robotics-edge", name: "主题：具身智能与自动驾驶", tag_type: "theme",  parent: null}
+
+# ==========================================
+# 典型跨行业企业的多标签映射示例（完整 109 条将在 C-01 导入脚本中全量展开）
+# ==========================================
+multi_industry_mappings:
+  NVDA:
+    - {tag: "ai-accelerators",    is_primary: true,  exposure: "core",        segment_note: "Data Center GPU（Blackwell/Rubin 架构）"}
+    - {tag: "datacenter-network", is_primary: false, exposure: "significant", segment_note: "NVLink / InfiniBand / Spectrum-X 高速互联"}
+    - {tag: "theme-ai-capex",     is_primary: false, exposure: "core",        segment_note: "全球 AI 算力资本开支核心受益方"}
+    - {tag: "theme-robotics-edge",is_primary: false, exposure: "emerging",    segment_note: "Jetson / DRIVE / Isaac 机器人与自动驾驶平台"}
+  AMZN:
+    - {tag: "hyperscalers",       is_primary: true,  exposure: "core",        segment_note: "AWS 云计算与 AI 模型托管平台"}
+    - {tag: "consumer-retail",    is_primary: true,  exposure: "core",        segment_note: "北美及国际电商零售与 Prime 物流履约"}
+    - {tag: "custom-asic",        is_primary: false, exposure: "significant", segment_note: "自研 Trainium / Inferentia AI 训练与推理芯片"}
+    - {tag: "digital-ads-consumer", is_primary: false, exposure: "significant", segment_note: "Amazon Ads 零售媒体广告"}
+    - {tag: "satcom-network",     is_primary: false, exposure: "emerging",    segment_note: "Project Kuiper 低轨卫星宽带星座"}
+  MSFT:
+    - {tag: "hyperscalers",       is_primary: true,  exposure: "core",        segment_note: "Azure 云与 OpenAI 算力底座"}
+    - {tag: "enterprise-software",is_primary: true,  exposure: "core",        segment_note: "Office 365 / Copilot / Dynamics 企业软件"}
+    - {tag: "gaming-interactive", is_primary: false, exposure: "significant", segment_note: "Xbox 与动视暴雪游戏内容"}
+    - {tag: "theme-ai-power",     is_primary: false, exposure: "significant", segment_note: "数据中心大规模购电协议（含核电重启 PPA）"}
+  GOOGL:
+    - {tag: "digital-ads-consumer", is_primary: true, exposure: "core",       segment_note: "Google Search 与 YouTube 数字广告"}
+    - {tag: "hyperscalers",       is_primary: false, exposure: "core",        segment_note: "Google Cloud Platform (GCP)"}
+    - {tag: "custom-asic",        is_primary: false, exposure: "significant", segment_note: "自研 TPU 系列 AI 加速器（与 AVGO 合作）"}
+    - {tag: "theme-robotics-edge",is_primary: false, exposure: "emerging",    segment_note: "Waymo 自动驾驶出行"}
+  TSLA:
+    - {tag: "energy-storage-ev",  is_primary: true,  exposure: "core",        segment_note: "纯电乘用车与 Megapack 电网级储能"}
+    - {tag: "theme-robotics-edge",is_primary: false, exposure: "core",        segment_note: "FSD 自动驾驶、Robotaxi 与 Optimus 人形机器人"}
+    - {tag: "ai-accelerators",    is_primary: false, exposure: "emerging",    segment_note: "Dojo 与车载 FSD 推理芯片"}
+  AVGO:
+    - {tag: "custom-asic",        is_primary: true,  exposure: "core",        segment_note: "Google/Meta 等云厂商定制 XPU/ASIC 芯片"}
+    - {tag: "datacenter-network", is_primary: false, exposure: "core",        segment_note: "Tomahawk/Jericho 以太网交换芯片与光通信 DSP"}
+    - {tag: "enterprise-software",is_primary: false, exposure: "significant", segment_note: "VMware 企业私有云与虚拟化软件"}
+  SPCX:
+    - {tag: "space-launch",       is_primary: true,  exposure: "core",        segment_note: "Falcon 9 / Starship 商业航天发射"}
+    - {tag: "satcom-network",     is_primary: true,  exposure: "core",        segment_note: "Starlink 全球低轨卫星通信与直连手机"}
+    - {tag: "defense-prime",      is_primary: false, exposure: "significant", segment_note: "Starshield 军用卫星与国家安全发射合同"}
+    - {tag: "theme-ai-capex",     is_primary: false, exposure: "emerging",    segment_note: "轨道计算与太空 AI 基础设施"}
+  ETN:
+    - {tag: "grid-epc-equipment", is_primary: true,  exposure: "core",        segment_note: "中低压配电、变压器与电网自动化"}
+    - {tag: "datacenter-cooling", is_primary: false, exposure: "core",        segment_note: "AI 数据中心 UPS 与配电系统"}
+    - {tag: "theme-ai-power",     is_primary: false, exposure: "core",        segment_note: "北美数据中心扩建与电网升级核心受益"}
+  VRT:
+    - {tag: "datacenter-cooling", is_primary: true,  exposure: "core",        segment_note: "高密度机柜液冷(CDU)与热管理"}
+    - {tag: "theme-ai-power",     is_primary: false, exposure: "core",        segment_note: "数据中心电源管理与端到端基础设施"}
+  TSM:
+    - {tag: "foundry-cowos",      is_primary: true,  exposure: "core",        segment_note: "先进制程(N3/N2)代工与 CoWoS 先进封装"}
+    - {tag: "theme-ai-capex",     is_primary: false, exposure: "core",        segment_note: "GPU 与定制 ASIC 唯一核心晶圆代工瓶颈"}
+  VST:
+    - {tag: "power-utilities",    is_primary: true,  exposure: "core",        segment_note: "美国竞争性电力市场发电商与天然气机组"}
+    - {tag: "nuclear-smr",        is_primary: false, exposure: "core",        segment_note: "核电机组直供超大规模数据中心(Behind-the-Meter)"}
+    - {tag: "theme-ai-power",     is_primary: false, exposure: "core",        segment_note: "AI 电力紧缺核心标的"}
+  MU:
+    - {tag: "hbm-dram-memory",    is_primary: true,  exposure: "core",        segment_note: "HBM3E/HBM4 与服务器 DDR5 DRAM"}
+    - {tag: "nand-hdd-storage",   is_primary: false, exposure: "significant", segment_note: "企业级 SSD / NAND 闪存"}
+    - {tag: "theme-ai-capex",     is_primary: false, exposure: "core",        segment_note: "AI 算力高带宽内存紧缺核心受益"}
+  ORCL:
+    - {tag: "enterprise-software",is_primary: true,  exposure: "core",        segment_note: "Oracle 数据库与企业 ERP 云应用"}
+    - {tag: "hyperscalers",       is_primary: false, exposure: "core",        segment_note: "OCI 高性能 GPU 算力集群云"}
+    - {tag: "theme-ai-capex",     is_primary: false, exposure: "significant", segment_note: "大规模 AI 训练算力租赁与 Stargate 合作"}

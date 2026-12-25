@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+build/
+dist/
+*.egg-info/
+
+# Environment & Secrets (Hard Rule: never commit .env or keys)
+.env
+.env.local
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Node & Frontend
+node_modules/
+*.tsbuildinfo
+.vite/
+
+# Rust & Tauri build artifacts
+desktop/src-tauri/target/
+desktop/src-tauri/gen/schemas/
+*.pdb
+
+# Local agent skills & editor/OS artifacts
+.agents/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data & logs
+data/
+logs/
+*.log
+*.sqlite
+*.db

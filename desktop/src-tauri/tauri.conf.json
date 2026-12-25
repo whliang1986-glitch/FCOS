@@ -1,0 +1,43 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "FCOS",
+  "version": "0.2.0",
+  "identifier": "com.fcos.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "FCOS × QTS — 金融投研与量化执行统一桌面端",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1180,
+        "minHeight": 760,
+        "resizable": true,
+        "fullscreen": false
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self' http://127.0.0.1:18730 http://127.0.0.1:18731 http://127.0.0.1:18732 http://127.0.0.1:18733 http://127.0.0.1:18734; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' http://127.0.0.1:8000 http://localhost:8000 http://127.0.0.1:18730 http://127.0.0.1:18731 http://127.0.0.1:18732 http://127.0.0.1:18733 http://127.0.0.1:18734 ws://127.0.0.1:18730 ws://127.0.0.1:18731 ws://127.0.0.1:18732 ws://127.0.0.1:18733 ws://127.0.0.1:18734 http://127.0.0.1:11434 http://localhost:11434; frame-src 'self' http://127.0.0.1:18730 http://127.0.0.1:18731 http://127.0.0.1:18732 http://127.0.0.1:18733 http://127.0.0.1:18734; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "resources": {
+      "../public/qts": "qts"
+    },
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ]
+  }
+}

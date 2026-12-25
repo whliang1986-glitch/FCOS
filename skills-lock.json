@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "archify": {
+      "computedHash": "49b3b0aab16aa4576a867bdcd094a278cb0505d8e6e250cd7f51bf5e32dfa4a9",
+      "source": "archify.si",
+      "sourceType": "well-known",
+      "sourceUrl": "https://archify.si",
+      "wellKnownDigest": "sha256:7607f794df9cb33f8faef513d64c3542f26d67fcc014aec9241ae7d7bb919fa4"
+    },
+    "archify-pr": {
+      "computedHash": "cf807eab69cb635473e3eb1980dd74cd446d6377a8205d143aca280ed827f917",
+      "source": "archify.si",
+      "sourceType": "well-known",
+      "sourceUrl": "https://archify.si",
+      "wellKnownDigest": "sha256:49fb45625f6feee8fefcb6956930a847d13e3e9483debd1bff935bc8ba80d607"
+    }
+  },
+  "version": 2
+}

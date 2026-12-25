@@ -1,0 +1,166 @@
+# FCOS 研究资产宇宙初始种子清单（109 条已核实与分层）
+# 说明：
+# - 本文件由数据库导入器（Phase C-01）读取并入库，后续所有增删改与 T1-T3 调整均在数据库/配置中心进行。
+# - 分层分布：T1 深度研究 (24) | T2 常规跟踪 (79) | T3 市场上下文与基准 (6) | 合计 109
+
+version: "1.0"
+universe_id: "core_us_equity"
+source_document: "FCOS 项目开发计划书 v3.0 / 美股资产全面研究与建仓策略报告"
+
+assets:
+  # ==========================================
+  # 1. 指数与主题 ETF (6) - 全部 T3
+  # ==========================================
+  - {ticker: "SPY",  issuer: "SPDR S&P 500 ETF Trust",           group: "指数与主题 ETF", tier: "T3", exchange: "NYSEARCA", asset_type: "ETF", currency: "USD", filing_regime: "N/A"}
+  - {ticker: "QQQ",  issuer: "Invesco QQQ Trust",                group: "指数与主题 ETF", tier: "T3", exchange: "NASDAQ",   asset_type: "ETF", currency: "USD", filing_regime: "N/A"}
+  - {ticker: "DIA",  issuer: "SPDR Dow Jones Industrial Average",group: "指数与主题 ETF", tier: "T3", exchange: "NYSEARCA", asset_type: "ETF", currency: "USD", filing_regime: "N/A"}
+  - {ticker: "IWM",  issuer: "iShares Russell 2000 ETF",         group: "指数与主题 ETF", tier: "T3", exchange: "NYSEARCA", asset_type: "ETF", currency: "USD", filing_regime: "N/A"}
+  - {ticker: "MAGS", issuer: "Roundhill Magnificent Seven ETF",  group: "指数与主题 ETF", tier: "T3", exchange: "CBOE",     asset_type: "ETF", currency: "USD", filing_regime: "N/A", note: "主动管理主题 ETF，暴露映射至成分股"}
+  - {ticker: "DRAM", issuer: "DRAM / Memory Theme ETF",          group: "指数与主题 ETF", tier: "T3", exchange: "US",       asset_type: "ETF", currency: "USD", filing_regime: "N/A", note: "主题 ETF，需在导入时核对具体发行人代码"}
+
+  # ==========================================
+  # 2. 大型科技与互联网 (17)
+  # ==========================================
+  - {ticker: "NVDA",  issuer: "NVIDIA Corporation",              group: "半导体与存储",       tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["NVIDIA", "英伟达", "Nvidia"]}
+  - {ticker: "MSFT",  issuer: "Microsoft Corporation",           group: "大型科技与互联网",   tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Microsoft", "微软"]}
+  - {ticker: "AMZN",  issuer: "Amazon.com, Inc.",                group: "大型科技与互联网",   tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Amazon", "亚马逊", "AWS"]}
+  - {ticker: "META",  issuer: "Meta Platforms, Inc.",            group: "大型科技与互联网",   tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Meta", "Facebook", "脸书"]}
+  - {ticker: "GOOGL", issuer: "Alphabet Inc.",                   group: "大型科技与互联网",   tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", share_class: "Class A", aliases: ["Google", "谷歌", "Alphabet"], note: "与 GOOG 共享发行人画像"}
+  - {ticker: "GOOG",  issuer: "Alphabet Inc.",                   group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", share_class: "Class C", aliases: ["Google", "谷歌", "Alphabet"], note: "与 GOOGL 共享发行人画像"}
+  - {ticker: "AAPL",  issuer: "Apple Inc.",                      group: "大型科技与互联网",   tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Apple", "苹果"]}
+  - {ticker: "ORCL",  issuer: "Oracle Corporation",              group: "大型科技与互联网",   tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Oracle", "甲骨文"]}
+  - {ticker: "TSLA",  issuer: "Tesla, Inc.",                     group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Tesla", "特斯拉"]}
+  - {ticker: "NFLX",  issuer: "Netflix, Inc.",                   group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Netflix", "奈飞"]}
+  - {ticker: "ADBE",  issuer: "Adobe Inc.",                      group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "IBM",   issuer: "International Business Machines", group: "大型科技与互联网",   tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "CSCO",  issuer: "Cisco Systems, Inc.",             group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "UBER",  issuer: "Uber Technologies, Inc.",         group: "大型科技与互联网",   tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "EBAY",  issuer: "eBay Inc.",                       group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "TTWO",  issuer: "Take-Two Interactive Software",   group: "大型科技与互联网",   tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "RBLX",  issuer: "Roblox Corporation",              group: "大型科技与互联网",   tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "SONY",  issuer: "Sony Group Corporation",          group: "大型科技与互联网",   tier: "T2", exchange: "NYSE",   asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "TYO", local_ticker: "6758.T"}
+
+  # ==========================================
+  # 3. 半导体与存储 (16，含上面的 NVDA)
+  # ==========================================
+  - {ticker: "TSM",   issuer: "Taiwan Semiconductor Mfg.",       group: "半导体与存储", tier: "T1", exchange: "NYSE",   asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "TWSE", local_ticker: "2330.TW", adr_ratio: "1:5", aliases: ["TSMC", "台积电", "Taiwan Semiconductor"]}
+  - {ticker: "ASML",  issuer: "ASML Holding N.V.",               group: "半导体与存储", tier: "T1", exchange: "NASDAQ", asset_type: "NY_REG", currency: "USD", filing_regime: "20-F/6-K", local_exchange: "AMS",  local_ticker: "ASML.AS", aliases: ["ASML", "阿斯麦"]}
+  - {ticker: "AMD",   issuer: "Advanced Micro Devices, Inc.",    group: "半导体与存储", tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["AMD", "超威半导体"]}
+  - {ticker: "AVGO",  issuer: "Broadcom Inc.",                   group: "半导体与存储", tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Broadcom", "博通"]}
+  - {ticker: "ARM",   issuer: "Arm Holdings plc",                group: "半导体与存储", tier: "T1", exchange: "NASDAQ", asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", aliases: ["Arm", "安谋"]}
+  - {ticker: "MU",    issuer: "Micron Technology, Inc.",         group: "半导体与存储", tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Micron", "美光"]}
+  - {ticker: "SKHYN", issuer: "SK hynix Inc.",                   group: "半导体与存储", tier: "T1", exchange: "KRX",    asset_type: "EQUITY", currency: "KRW", filing_regime: "KRX_DART", local_exchange: "KRX", local_ticker: "000660.KS", aliases: ["SK Hynix", "海力士", "SK海力士"], note: "外盘原生标的，需汇率换算与亚洲时段扫描"}
+  - {ticker: "AMAT",  issuer: "Applied Materials, Inc.",         group: "半导体与存储", tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Applied Materials", "应用材料"]}
+  - {ticker: "QCOM",  issuer: "QUALCOMM Incorporated",           group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Qualcomm", "高通"]}
+  - {ticker: "INTC",  issuer: "Intel Corporation",               group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Intel", "英特尔"]}
+  - {ticker: "TXN",   issuer: "Texas Instruments Incorporated",  group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Texas Instruments", "德州仪器"]}
+  - {ticker: "MRVL",  issuer: "Marvell Technology, Inc.",        group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Marvell", "迈威尔"]}
+  - {ticker: "WDC",   issuer: "Western Digital Corporation",     group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Western Digital", "西部数据"]}
+  - {ticker: "STX",   issuer: "Seagate Technology Holdings",     group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Seagate", "希捷"]}
+  - {ticker: "SNDK",  issuer: "Sandisk Corporation",             group: "半导体与存储", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", predecessor_ticker: "WDC", aliases: ["SanDisk", "闪迪"], note: "从 WDC 分拆独立上市，回溯需注意前驱关系"}
+
+  # ==========================================
+  # 4. AI 基础设施与电气设备 (7)
+  # ==========================================
+  - {ticker: "SMCI", issuer: "Super Micro Computer, Inc.", group: "AI 基础设施与电气设备", tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Supermicro", "超微电脑"]}
+  - {ticker: "ANET", issuer: "Arista Networks, Inc.",      group: "AI 基础设施与电气设备", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Arista", "阿里斯塔"]}
+  - {ticker: "VRT",  issuer: "Vertiv Holdings Co",         group: "AI 基础设施与电气设备", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Vertiv", "维谛"]}
+  - {ticker: "ETN",  issuer: "Eaton Corporation plc",      group: "AI 基础设施与电气设备", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Eaton", "伊顿"]}
+  - {ticker: "FLEX", issuer: "Flex Ltd.",                  group: "AI 基础设施与电气设备", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Flex", "伟创力"]}
+  - {ticker: "PWR",  issuer: "Quanta Services, Inc.",      group: "AI 基础设施与电气设备", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Quanta Services", "广达服务"]}
+  - {ticker: "GLW",  issuer: "Corning Incorporated",       group: "AI 基础设施与电气设备", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Corning", "康宁"]}
+
+  # ==========================================
+  # 5. 航天与国防 (3)
+  # ==========================================
+  - {ticker: "SPCX", issuer: "Space Exploration Technologies Corp. (SpaceX)", group: "航天与国防", tier: "T1", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", ipo_date: "2026-06-12", aliases: ["SpaceX", "Starlink", "星链"], note: "2026-06-12 IPO，上市前回溯严禁使用公开行情"}
+  - {ticker: "RKLB", issuer: "Rocket Lab USA, Inc.",       group: "航天与国防", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Rocket Lab", "火箭实验室"]}
+  - {ticker: "LMT",  issuer: "Lockheed Martin Corporation",group: "航天与国防", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Lockheed Martin", "洛克希德马丁"]}
+
+  # ==========================================
+  # 6. 金融 (13)
+  # ==========================================
+  - {ticker: "CME",  issuer: "CME Group Inc.",                       group: "金融", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "BLK",  issuer: "BlackRock, Inc.",                      group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "JPM",  issuer: "JPMorgan Chase & Co.",                 group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "C",    issuer: "Citigroup Inc.",                       group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "WFC",  issuer: "Wells Fargo & Company",                group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "BAC",  issuer: "Bank of America Corporation",          group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "MS",   issuer: "Morgan Stanley",                       group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "GS",   issuer: "The Goldman Sachs Group, Inc.",        group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "BX",   issuer: "Blackstone Inc.",                      group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "SMFG", issuer: "Sumitomo Mitsui Financial Group",      group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "TYO", local_ticker: "8316.T"}
+  - {ticker: "LYG",  issuer: "Lloyds Banking Group plc",             group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "LSE", local_ticker: "LLOY.L"}
+  - {ticker: "HSBC", issuer: "HSBC Holdings plc",                    group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "LSE", local_ticker: "HSBA.L"}
+  - {ticker: "GSBD", issuer: "Goldman Sachs BDC, Inc.",              group: "金融", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+
+  # ==========================================
+  # 7. 必需消费与零售 (12)
+  # ==========================================
+  - {ticker: "KO",   issuer: "The Coca-Cola Company",       group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "PEP",  issuer: "PepsiCo, Inc.",               group: "必需消费与零售", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "MCD",  issuer: "McDonald's Corporation",      group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "GIS",  issuer: "General Mills, Inc.",         group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "HRL",  issuer: "Hormel Foods Corporation",    group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "HSY",  issuer: "The Hershey Company",         group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "KR",   issuer: "The Kroger Co.",              group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "MO",   issuer: "Altria Group, Inc.",          group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "COST", issuer: "Costco Wholesale Corporation",group: "必需消费与零售", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "WMT",  issuer: "Walmart Inc.",                group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "BBY",  issuer: "Best Buy Co., Inc.",          group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "TGT",  issuer: "Target Corporation",          group: "必需消费与零售", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+
+  # ==========================================
+  # 8. 医疗健康 (8)
+  # ==========================================
+  - {ticker: "LLY",  issuer: "Eli Lilly and Company",      group: "医疗健康", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "NVO",  issuer: "Novo Nordisk A/S",           group: "医疗健康", tier: "T2", exchange: "NYSE",   asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "CPH", local_ticker: "NOVO-B.CO"}
+  - {ticker: "PFE",  issuer: "Pfizer Inc.",                group: "医疗健康", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "AMGN", issuer: "Amgen Inc.",                 group: "医疗健康", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "MRK",  issuer: "Merck & Co., Inc.",          group: "医疗健康", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "JNJ",  issuer: "Johnson & Johnson",          group: "医疗健康", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "UNH",  issuer: "UnitedHealth Group Inc.",    group: "医疗健康", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "VKTX", issuer: "Viking Therapeutics, Inc.",  group: "医疗健康", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", coverage_note: "小市值，需在简报标注覆盖度"}
+
+  # ==========================================
+  # 9. 工业与运输 (3)
+  # ==========================================
+  - {ticker: "CAT", issuer: "Caterpillar Inc.",       group: "工业与运输", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "F",   issuer: "Ford Motor Company",     group: "工业与运输", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "DAL", issuer: "Delta Air Lines, Inc.",  group: "工业与运输", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+
+  # ==========================================
+  # 10. 原材料与矿业 (10)
+  # ==========================================
+  - {ticker: "AA",   issuer: "Alcoa Corporation",              group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "FCX",  issuer: "Freeport-McMoRan Inc.",          group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "TECK", issuer: "Teck Resources Limited",         group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "EQUITY", currency: "USD", filing_regime: "40-F/6-K", local_exchange: "TSX", local_ticker: "TECK-B.TO"}
+  - {ticker: "SCCO", issuer: "Southern Copper Corporation",    group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "NEM",  issuer: "Newmont Corporation",            group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "GFI",  issuer: "Gold Fields Limited",            group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "JSE", local_ticker: "GFI.JO"}
+  - {ticker: "BHP",  issuer: "BHP Group Limited",              group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "ASX", local_ticker: "BHP.AX"}
+  - {ticker: "RIO",  issuer: "Rio Tinto Group",                group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "LSE", local_ticker: "RIO.L"}
+  - {ticker: "VALE", issuer: "Vale S.A.",                      group: "原材料与矿业", tier: "T2", exchange: "NYSE",     asset_type: "ADR",    currency: "USD", filing_regime: "20-F/6-K", local_exchange: "B3",  local_ticker: "VALE3.SA"}
+  - {ticker: "USAR", issuer: "USA Rare Earth, Inc.",           group: "原材料与矿业", tier: "T2", exchange: "NASDAQ",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", coverage_note: "小市值，需在简报标注覆盖度"}
+
+  # ==========================================
+  # 11. 油气与中游 (7)
+  # ==========================================
+  - {ticker: "EOG", issuer: "EOG Resources, Inc.",             group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "CVX", issuer: "Chevron Corporation",             group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "XOM", issuer: "Exxon Mobil Corporation",         group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "MUR", issuer: "Murphy Oil Corporation",          group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "COP", issuer: "ConocoPhillips",                  group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "OKE", issuer: "ONEOK, Inc.",                     group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["欧尼克", "万欧卡"]}
+  - {ticker: "ENB", issuer: "Enbridge Inc.",                   group: "油气与中游", tier: "T2", exchange: "NYSE", asset_type: "EQUITY", currency: "USD", filing_regime: "40-F/6-K", local_exchange: "TSX", local_ticker: "ENB.TO"}
+
+  # ==========================================
+  # 12. 电力公用事业与核能 (7)
+  # ==========================================
+  - {ticker: "VST",  issuer: "Vistra Corp.",                   group: "电力公用事业与核能", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Vistra", "瑞斯达能源"]}
+  - {ticker: "NEE",  issuer: "NextEra Energy, Inc.",           group: "电力公用事业与核能", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["NextEra", "新纪元能源"]}
+  - {ticker: "OKLO", issuer: "Oklo Inc.",                      group: "电力公用事业与核能", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["Oklo", "奥克洛核能"]}
+  - {ticker: "SMR",  issuer: "NuScale Power Corporation",      group: "电力公用事业与核能", tier: "T1", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", aliases: ["NuScale", "纽斯凯尔"]}
+  - {ticker: "D",    issuer: "Dominion Energy, Inc.",          group: "电力公用事业与核能", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "DUK",  issuer: "Duke Energy Corporation",        group: "电力公用事业与核能", tier: "T2", exchange: "NYSE",   asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K"}
+  - {ticker: "NNE",  issuer: "Nano Nuclear Energy Inc.",       group: "电力公用事业与核能", tier: "T2", exchange: "NASDAQ", asset_type: "EQUITY", currency: "USD", filing_regime: "10-K/8-K", coverage_note: "小市值，需在简报标注覆盖度"}

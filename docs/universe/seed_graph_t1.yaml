@@ -1,0 +1,440 @@
+# FCOS T1 核心产业链种子关系图谱（Phase E-02）
+# 说明：
+# - 仅包含 A 级（公司/监管原始披露直接支持）与 B 级（多独立可靠源交叉验证）核心关系。
+# - 所有 ticker 均对应 docs/universe/seed_109_resolved.yaml 中的研究资产。
+# - 由 importers/graph_seed.py 幂等导入至 relations / relation_versions。
+
+version: "1.0"
+universe_id: "core_us_equity"
+description: "T1 核心产业链 A/B 级种子图谱：半导体设备 -> 晶圆代工与 CoWoS -> HBM/IP -> AI 算力芯片 -> 数据中心液冷配电与电力 PPA"
+
+relations:
+  # ==========================================
+  # 1. 半导体设备 -> 晶圆代工 (ASML/AMAT -> TSM)
+  # ==========================================
+  - source_ticker: "ASML"
+    target_ticker: "TSM"
+    relation_type: "equipment_supply"
+    evidence_tier: "A"
+    weight: 0.95
+    confidence: 0.96
+    direction: "upstream_to_downstream"
+    mechanism: "EUV/DUV 光刻机设备独家/核心供应，直接决定 TSM 先进制程扩产节奏"
+    bottleneck_factor: 0.92
+    lag_days: 90
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "ASML 20-F & TSMC 20-F 先进制程光刻设备采购披露"
+
+  - source_ticker: "AMAT"
+    target_ticker: "TSM"
+    relation_type: "equipment_supply"
+    evidence_tier: "A"
+    weight: 0.78
+    confidence: 0.90
+    direction: "upstream_to_downstream"
+    mechanism: "薄膜沉积、刻蚀与先进封装前道工艺设备供应"
+    bottleneck_factor: 0.70
+    lag_days: 60
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "AMAT 10-K 第一大客户披露（Taiwan Semiconductor）"
+
+  # ==========================================
+  # 2. 晶圆代工与 CoWoS 封装 -> 芯片设计 (TSM -> NVDA/AMD/AVGO/AAPL)
+  # ==========================================
+  - source_ticker: "TSM"
+    target_ticker: "NVDA"
+    relation_type: "foundry_cowos_supply"
+    evidence_tier: "A"
+    weight: 0.96
+    confidence: 0.97
+    direction: "upstream_to_downstream"
+    mechanism: "4nm/3nm 先进制程晶圆代工及 CoWoS 先进封装核心产能供应"
+    bottleneck_factor: 0.95
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "NVIDIA 10-K 晶圆与封装单一主要代工依赖披露 & TSMC 法说会"
+
+  - source_ticker: "TSM"
+    target_ticker: "AMD"
+    relation_type: "foundry_cowos_supply"
+    evidence_tier: "A"
+    weight: 0.90
+    confidence: 0.95
+    direction: "upstream_to_downstream"
+    mechanism: "MI300/EPYC/Ryzen 先进制程晶圆代工及 CoWoS-S 封装供应"
+    bottleneck_factor: 0.88
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "AMD 10-K 先进节点代工与封装供应链依赖披露"
+
+  - source_ticker: "TSM"
+    target_ticker: "AVGO"
+    relation_type: "foundry_cowos_supply"
+    evidence_tier: "A"
+    weight: 0.84
+    confidence: 0.92
+    direction: "upstream_to_downstream"
+    mechanism: "定制 AI ASIC 与高速交换芯片先进制程代工及 CoWoS 封装"
+    bottleneck_factor: 0.82
+    lag_days: 35
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Broadcom 10-K 晶圆代工与先进封装外包披露"
+
+  - source_ticker: "TSM"
+    target_ticker: "AAPL"
+    relation_type: "foundry_cowos_supply"
+    evidence_tier: "A"
+    weight: 0.92
+    confidence: 0.96
+    direction: "upstream_to_downstream"
+    mechanism: "A/M 系列 SoC 3nm/2nm 先进制程晶圆独家/主力代工"
+    bottleneck_factor: 0.85
+    lag_days: 45
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "TSMC 20-F 最大客户披露 & Apple 供应商名录"
+
+  # ==========================================
+  # 3. HBM 存储 -> AI 加速器 (SKHYN/MU -> NVDA/AMD)
+  # ==========================================
+  - source_ticker: "SKHYN"
+    target_ticker: "NVDA"
+    relation_type: "hbm_supply"
+    evidence_tier: "A"
+    weight: 0.91
+    confidence: 0.94
+    direction: "upstream_to_downstream"
+    mechanism: "HBM3/HBM3E 高带宽内存主力供应，直接约束 Blackwell/Hopper 出货节奏"
+    bottleneck_factor: 0.90
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "SK hynix 财报电话会与 KRX DART 披露 & NVIDIA 供应链验证"
+
+  - source_ticker: "MU"
+    target_ticker: "NVDA"
+    relation_type: "hbm_supply"
+    evidence_tier: "B"
+    weight: 0.72
+    confidence: 0.88
+    direction: "upstream_to_downstream"
+    mechanism: "HBM3E 第二供应商放量供应，缓解高端 AI GPU 显存瓶颈"
+    bottleneck_factor: 0.75
+    lag_days: 30
+    observed_from: "2024-03-01T00:00:00Z"
+    effective_at: "2024-03-01T00:00:00Z"
+    source_ref: "Micron 10-Q/10-K HBM3E 量产供货声明与多源行业交叉验证"
+
+  - source_ticker: "SKHYN"
+    target_ticker: "AMD"
+    relation_type: "hbm_supply"
+    evidence_tier: "B"
+    weight: 0.76
+    confidence: 0.86
+    direction: "upstream_to_downstream"
+    mechanism: "MI300/MI325 系列加速器 HBM3/HBM3E 内存供应"
+    bottleneck_factor: 0.78
+    lag_days: 30
+    observed_from: "2024-02-01T00:00:00Z"
+    effective_at: "2024-02-01T00:00:00Z"
+    source_ref: "AMD 供应链拆解与韩国出口/财报多源交叉验证"
+
+  # ==========================================
+  # 4. CPU/GPU 架构 IP -> 芯片设计 (ARM -> NVDA/AAPL)
+  # ==========================================
+  - source_ticker: "ARM"
+    target_ticker: "NVDA"
+    relation_type: "ip_licensing"
+    evidence_tier: "A"
+    weight: 0.74
+    confidence: 0.92
+    direction: "upstream_to_downstream"
+    mechanism: "Grace/Vera CPU 架构指令集与 Neoverse IP 授权及版税分成"
+    bottleneck_factor: 0.55
+    lag_days: 60
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Arm 20-F 架构授权披露 & NVIDIA Grace Hopper/Blackwell 架构白皮书"
+
+  - source_ticker: "ARM"
+    target_ticker: "AAPL"
+    relation_type: "ip_licensing"
+    evidence_tier: "A"
+    weight: 0.82
+    confidence: 0.95
+    direction: "upstream_to_downstream"
+    mechanism: "Apple Silicon 长期指令集架构授权与单芯片版税"
+    bottleneck_factor: 0.60
+    lag_days: 90
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Arm Holdings 20-F 长期架构授权协议披露"
+
+  # ==========================================
+  # 5. AI 算力芯片 -> 超大规模云厂商与服务器集成 (NVDA -> MSFT/AMZN/META/GOOGL/ORCL/SMCI)
+  # ==========================================
+  - source_ticker: "NVDA"
+    target_ticker: "MSFT"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "A"
+    weight: 0.88
+    confidence: 0.93
+    direction: "upstream_to_downstream"
+    mechanism: "Azure AI 训练与推理集群 GPU/NVLink 机柜主力算力供应"
+    bottleneck_factor: 0.85
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Microsoft 10-K 资本开支与 Azure AI GPU 基础设施披露"
+
+  - source_ticker: "NVDA"
+    target_ticker: "AMZN"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "A"
+    weight: 0.82
+    confidence: 0.91
+    direction: "upstream_to_downstream"
+    mechanism: "AWS EC2 P5/GB200 实例集群 GPU 算力供应"
+    bottleneck_factor: 0.80
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "AWS re:Invent 官方发布与 Amazon 10-K 云基建披露"
+
+  - source_ticker: "NVDA"
+    target_ticker: "META"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "A"
+    weight: 0.86
+    confidence: 0.92
+    direction: "upstream_to_downstream"
+    mechanism: "Llama 大模型训练与推荐系统算力集群 GPU 核心采购"
+    bottleneck_factor: 0.84
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Meta 10-K & 财报电话会 H100/B200 采购规模披露"
+
+  - source_ticker: "NVDA"
+    target_ticker: "GOOGL"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "B"
+    weight: 0.74
+    confidence: 0.87
+    direction: "upstream_to_downstream"
+    mechanism: "Google Cloud A3/A4 GPU 实例算力供应（与自研 TPU 并行）"
+    bottleneck_factor: 0.70
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Google Cloud 官方公告与 Alphabet 财报交叉验证"
+
+  - source_ticker: "NVDA"
+    target_ticker: "ORCL"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "B"
+    weight: 0.83
+    confidence: 0.89
+    direction: "upstream_to_downstream"
+    mechanism: "OCI 超大规模 GPU 算力集群核心芯片供应"
+    bottleneck_factor: 0.80
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Oracle 10-K/财报电话会 OCI GPU 集群建设披露"
+
+  - source_ticker: "NVDA"
+    target_ticker: "SMCI"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "A"
+    weight: 0.89
+    confidence: 0.92
+    direction: "upstream_to_downstream"
+    mechanism: "AI 服务器整机与液冷机柜集成所需 GPU/HGX 基板配额分配"
+    bottleneck_factor: 0.90
+    lag_days: 15
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Super Micro 10-K 单一关键芯片供应商依赖披露"
+
+  # ==========================================
+  # 6. 数据中心液冷与配电 -> 云厂商 (VRT/ETN -> MSFT/AMZN)
+  # ==========================================
+  - source_ticker: "VRT"
+    target_ticker: "MSFT"
+    relation_type: "datacenter_cooling_power"
+    evidence_tier: "B"
+    weight: 0.82
+    confidence: 0.88
+    direction: "upstream_to_downstream"
+    mechanism: "高功率密度 AI 数据中心液冷 CDU、热管理与 UPS 配电系统供应"
+    bottleneck_factor: 0.80
+    lag_days: 45
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Vertiv 10-K 超大规模云厂商客户披露与行业订单交叉验证"
+
+  - source_ticker: "VRT"
+    target_ticker: "AMZN"
+    relation_type: "datacenter_cooling_power"
+    evidence_tier: "B"
+    weight: 0.79
+    confidence: 0.86
+    direction: "upstream_to_downstream"
+    mechanism: "AWS 数据中心精密温控、液冷散热及关键电源基础设施供应"
+    bottleneck_factor: 0.76
+    lag_days: 45
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Vertiv 投资者日披露 & AWS 基础设施供应链多源验证"
+
+  - source_ticker: "ETN"
+    target_ticker: "MSFT"
+    relation_type: "datacenter_cooling_power"
+    evidence_tier: "B"
+    weight: 0.80
+    confidence: 0.87
+    direction: "upstream_to_downstream"
+    mechanism: "中低压开关柜、变压器与数据中心配电保护设备供应（交付周期受限环节）"
+    bottleneck_factor: 0.83
+    lag_days: 60
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Eaton 10-K 美洲电气板块数据中心积压订单披露"
+
+  - source_ticker: "ETN"
+    target_ticker: "AMZN"
+    relation_type: "datacenter_cooling_power"
+    evidence_tier: "B"
+    weight: 0.78
+    confidence: 0.85
+    direction: "upstream_to_downstream"
+    mechanism: "AWS 园区变电站、配电母线与不间断电源开关设备供应"
+    bottleneck_factor: 0.81
+    lag_days: 60
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Eaton 财报数据中心订单结构 & 行业项目追踪交叉验证"
+
+  # ==========================================
+  # 7. 数据中心网络与 ASIC -> 云厂商 (ANET -> MSFT/META, AVGO -> GOOGL)
+  # ==========================================
+  - source_ticker: "ANET"
+    target_ticker: "MSFT"
+    relation_type: "datacenter_networking"
+    evidence_tier: "A"
+    weight: 0.85
+    confidence: 0.94
+    direction: "upstream_to_downstream"
+    mechanism: "400G/800G 数据中心高速以太网交换机供应"
+    bottleneck_factor: 0.72
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Arista Networks 10-K 10%+ 大客户（Microsoft）披露"
+
+  - source_ticker: "ANET"
+    target_ticker: "META"
+    relation_type: "datacenter_networking"
+    evidence_tier: "A"
+    weight: 0.84
+    confidence: 0.94
+    direction: "upstream_to_downstream"
+    mechanism: "AI 集群后端以太网交换机核心供应"
+    bottleneck_factor: 0.72
+    lag_days: 30
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Arista Networks 10-K 10%+ 大客户（Meta）披露"
+
+  - source_ticker: "AVGO"
+    target_ticker: "GOOGL"
+    relation_type: "ai_chip_supply"
+    evidence_tier: "B"
+    weight: 0.87
+    confidence: 0.90
+    direction: "upstream_to_downstream"
+    mechanism: "Google TPU 定制 ASIC 联合设计与高速 SerDes/网络芯片供应"
+    bottleneck_factor: 0.80
+    lag_days: 45
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "Broadcom 财报 AI ASIC 客户披露与多源行业研究验证"
+
+  # ==========================================
+  # 8. 核电/清洁电力 PPA -> 云厂商数据中心 (VST/OKLO/NEE -> MSFT/AMZN)
+  # ==========================================
+  - source_ticker: "VST"
+    target_ticker: "MSFT"
+    relation_type: "power_ppa_supply"
+    evidence_tier: "B"
+    weight: 0.78
+    confidence: 0.87
+    direction: "upstream_to_downstream"
+    mechanism: "零碳核电与天然气基荷电力长期购电协议（PPA）供应数据中心园区"
+    bottleneck_factor: 0.82
+    lag_days: 90
+    observed_from: "2024-05-01T00:00:00Z"
+    effective_at: "2024-05-01T00:00:00Z"
+    source_ref: "Vistra 财报电话会超大规模数据中心 PPA 签署进展与行业公告"
+
+  - source_ticker: "VST"
+    target_ticker: "AMZN"
+    relation_type: "power_ppa_supply"
+    evidence_tier: "B"
+    weight: 0.76
+    confidence: 0.85
+    direction: "upstream_to_downstream"
+    mechanism: "AWS PJM/ERCOT 区域数据中心基荷电力与核电 PPA 供应"
+    bottleneck_factor: 0.80
+    lag_days: 90
+    observed_from: "2024-05-01T00:00:00Z"
+    effective_at: "2024-05-01T00:00:00Z"
+    source_ref: "Vistra 10-K & PJM 区域数据中心共址电力协议行业交叉验证"
+
+  - source_ticker: "OKLO"
+    target_ticker: "MSFT"
+    relation_type: "power_ppa_supply"
+    evidence_tier: "B"
+    weight: 0.65
+    confidence: 0.80
+    direction: "upstream_to_downstream"
+    mechanism: "小型模块化快堆（SMR）远期无碳基荷电力 PPA 意向与数据中心供能合作"
+    bottleneck_factor: 0.78
+    lag_days: 180
+    observed_from: "2024-07-01T00:00:00Z"
+    effective_at: "2024-07-01T00:00:00Z"
+    source_ref: "Oklo 8-K/S-4 数据中心客户管线与超大规模云厂商核电合作披露"
+
+  - source_ticker: "OKLO"
+    target_ticker: "AMZN"
+    relation_type: "power_ppa_supply"
+    evidence_tier: "B"
+    weight: 0.64
+    confidence: 0.79
+    direction: "upstream_to_downstream"
+    mechanism: "SMR 核电数据中心专用清洁基荷电力中长期 PPA 框架"
+    bottleneck_factor: 0.76
+    lag_days: 180
+    observed_from: "2024-07-01T00:00:00Z"
+    effective_at: "2024-07-01T00:00:00Z"
+    source_ref: "Oklo 公开披露与北美超大规模数据中心核电战略交叉验证"
+
+  - source_ticker: "NEE"
+    target_ticker: "AMZN"
+    relation_type: "power_ppa_supply"
+    evidence_tier: "A"
+    weight: 0.80
+    confidence: 0.92
+    direction: "upstream_to_downstream"
+    mechanism: "风电/光伏+储能长期可再生能源购电协议（PPA）大规模供应 AWS"
+    bottleneck_factor: 0.70
+    lag_days: 90
+    observed_from: "2024-01-01T00:00:00Z"
+    effective_at: "2024-01-01T00:00:00Z"
+    source_ref: "NextEra Energy 10-K & Amazon 可再生能源 PPA 官方披露"

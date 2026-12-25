@@ -1,0 +1,483 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   FCOS × QTS Institutional Surface & Typography System
+   - 3-tier surface depth (--bg-0 canvas -> --bg-1 panel -> --bg-2 inset block)
+   - 3-tier text hierarchy (--fg-1 primary -> --fg-2 secondary -> --fg-3 muted)
+   - WCAG AA contrast across both Dark & Light modes, calm breathing room
+   ============================================================================ */
+
+:root {
+  color-scheme: dark;
+  --bg-0: #0b1220;
+  --bg-1: #142235;
+  --bg-2: #192b40;
+  --shell-bg: #101a29;
+  --line: #263a50;
+  --line-strong: #3b5874;
+  --fg-1: #f2f6fa;
+  --fg-2: #a7b5c5;
+  --fg-3: #718398;
+  --brand: #438ce8;
+
+  /* Legacy aliases kept for backwards compatibility */
+  --bg-surface: #142235;
+  --bg-elevated: #192b40;
+  --border-subtle: #263a50;
+  --text-primary: #f2f6fa;
+  --text-secondary: #a7b5c5;
+  --text-muted: #718398;
+  --accent-cyan: #28b8c7;
+  --accent-emerald: #20c997;
+  --accent-amber: #f2b84b;
+  --accent-purple: #9b7bea;
+}
+
+html.theme-light {
+  color-scheme: light;
+  --bg-0: #f2f5f9;
+  --bg-1: #ffffff;
+  --bg-2: #eef2f6;
+  --line: #dce3ec;
+  --line-strong: #b9c5d5;
+  --fg-1: #141b24;
+  --fg-2: #424e5f;
+  --fg-3: #64748b;
+  --brand: #2563eb;
+
+  --bg-surface: #ffffff;
+  --bg-elevated: #eef2f6;
+  --border-subtle: #dce3ec;
+  --text-primary: #141b24;
+  --text-secondary: #424e5f;
+  --text-muted: #5b6b7f;
+  --accent-cyan: #1d4ed8;
+  --accent-emerald: #047857;
+  --accent-amber: #b45309;
+  --accent-purple: #6d28d9;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-0);
+    color: var(--fg-1);
+    background-image: radial-gradient(
+      ellipse 80% 45% at 50% -10%,
+      rgba(77, 166, 255, 0.06),
+      transparent 70%
+    );
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 1px;
+  }
+}
+
+/* Primary Panel Surface (Institutional Card Elevation) */
+.nexus-panel,
+.hud-panel {
+  background: var(--bg-1);
+  border: 1px solid var(--line);
+  border-radius: 10px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.24) !important;
+  transition: border-color 140ms ease;
+}
+
+.nexus-panel-active,
+.hud-panel-glow {
+  border-color: var(--line-strong);
+  box-shadow: 0 0 0 1px rgba(77, 166, 255, 0.14), 0 4px 16px rgba(0, 0, 0, 0.28) !important;
+}
+
+/* ============================================================================
+   Native-Feel Light Theme (3-Tier Depth + 3-Tier Typography + Semantic Hues)
+   ============================================================================ */
+
+html.theme-light body {
+  background-color: var(--bg-0) !important;
+  color: var(--fg-1) !important;
+  background-image: none !important;
+}
+
+/* Tier 0: Outer Application Canvas */
+html.theme-light main,
+html.theme-light [class*="bg-[#0b0f17]"]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#0b1220]" i]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#0e1928]" i]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#030710]"]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#040811]"]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#040912]"]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#040711]"]:not(.fcos-keep-color),
+html.theme-light [class*="bg-[#050B14]"]:not(.fcos-keep-color),
+html.theme-light [class*="bg-slate-950"]:not(.fcos-keep-color) {
+  background-color: var(--bg-0) !important;
+  color: var(--fg-1) !important;
+}
+
+/* Tier 1: Primary Cards, Navigation, Sidebar & Footer */
+html.theme-light .nexus-panel,
+html.theme-light .hud-panel,
+html.theme-light .nexus-panel-active,
+html.theme-light .hud-panel-glow {
+  background: var(--bg-1) !important;
+  border-color: var(--line) !important;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05) !important;
+  color: var(--fg-1) !important;
+}
+html.theme-light .nexus-panel-active,
+html.theme-light .hud-panel-glow {
+  border-color: var(--line-strong) !important;
+}
+
+html.theme-light aside:not(.fcos-keep-color),
+html.theme-light nav:not(.fcos-keep-color),
+html.theme-light footer:not(.fcos-keep-color) {
+  background-color: var(--bg-1) !important;
+  border-color: var(--line) !important;
+}
+
+/* Tier 2: Inset Sub-Blocks, Table Headers & Secondary Chips Inside Panels */
+html.theme-light :is(
+  [class*="bg-[#07111F]" i],
+  [class*="bg-[#07111e]" i],
+  [class*="bg-[#071222]" i],
+  [class*="bg-[#071324]" i],
+  [class*="bg-[#070E1A]" i],
+  [class*="bg-[#0A1625]" i],
+  [class*="bg-[#0E1E33]" i],
+  [class*="bg-[#0E192B]" i],
+  [class*="bg-[#0E1A2E]" i],
+  [class*="bg-[#0D1729]" i],
+  [class*="bg-[#0F1D32]" i],
+  [class*="bg-[#102235]" i],
+  [class*="bg-[#0b1120]" i],
+  [class*="bg-[#0b101b]" i],
+  [class*="bg-[#070c18]" i],
+  [class*="bg-[#080e1c]" i],
+  [class*="bg-[#080e1d]" i],
+  [class*="bg-[#08101D]" i],
+  [class*="bg-[#081220]" i],
+  [class*="bg-[#050811]" i],
+  [class*="bg-[#090f1d]" i],
+  [class*="bg-[#091224]" i],
+  [class*="bg-[#0e141f]" i],
+  [class*="bg-[#121822]" i],
+  [class*="bg-[#142235]" i],
+  [class*="bg-[#192b40]" i],
+  [class*="bg-[#1a2436]" i],
+  [class*="bg-[#0B111C]" i],
+  [class*="bg-[#070D17]" i],
+  [class*="bg-[#0F172A]" i],
+  [class*="bg-[#0A1322]" i],
+  [class*="bg-[#0C1628]" i],
+  [class*="bg-[#263142]" i],
+  [class*="bg-slate-900"],
+  [class*="bg-slate-800"]
+):not(.fcos-keep-color) {
+  background-color: var(--bg-2) !important;
+  color: var(--fg-1) !important;
+}
+
+/* Institutional Light-Mode Semantic Tints (replaces neon dark-mode washes & muddy 950/900 dark fills) */
+html.theme-light :is(
+  [class*="bg-[#00D9FF]/"],
+  [class*="bg-cyan-500/"],
+  [class*="bg-cyan-950"],
+  [class*="bg-cyan-900"],
+  [class*="bg-sky-500/"],
+  [class*="bg-sky-950"],
+  [class*="bg-blue-500/"],
+  [class*="bg-blue-950"]
+):not(.fcos-keep-color) {
+  background-color: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+html.theme-light :is(
+  [class*="bg-[#00E5A8]/"],
+  [class*="bg-emerald-500/"],
+  [class*="bg-emerald-950"],
+  [class*="bg-emerald-900"],
+  [class*="bg-teal-500/"]
+):not(.fcos-keep-color) {
+  background-color: #ecfdf5 !important;
+  border-color: #a7f3d0 !important;
+}
+
+html.theme-light :is(
+  [class*="bg-[#FFB547]/"],
+  [class*="bg-amber-500/"],
+  [class*="bg-amber-950"],
+  [class*="bg-amber-900"],
+  [class*="bg-yellow-500/"]
+):not(.fcos-keep-color) {
+  background-color: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+html.theme-light :is(
+  [class*="bg-[#9575FF]/"],
+  [class*="bg-violet-500/"],
+  [class*="bg-violet-950"],
+  [class*="bg-purple-500/"],
+  [class*="bg-purple-950"],
+  [class*="bg-indigo-500/"]
+):not(.fcos-keep-color) {
+  background-color: #f5f3ff !important;
+  border-color: #ddd6fe !important;
+}
+
+html.theme-light :is(
+  [class*="bg-[#FF5B6E]/"],
+  [class*="bg-[#FF526B]/"],
+  [class*="bg-rose-500/"],
+  [class*="bg-rose-950"],
+  [class*="bg-red-500/"],
+  [class*="bg-red-950"]
+):not(.fcos-keep-color) {
+  background-color: #fff1f2 !important;
+  border-color: #fecdd3 !important;
+}
+
+/* Crisp Form Controls in Light Mode (preserve transparent inline inputs like CommandPalette) */
+html.theme-light input:not(.fcos-keep-color):not([class*="bg-transparent"]),
+html.theme-light textarea:not(.fcos-keep-color):not([class*="bg-transparent"]),
+html.theme-light select:not(.fcos-keep-color):not([class*="bg-transparent"]) {
+  background-color: #ffffff !important;
+  border-color: var(--line-strong) !important;
+  color: var(--fg-1) !important;
+}
+
+/* Soft Institutional Borders (scoped to dark-theme border tokens only; avoids universal attribute scan) */
+html.theme-light :is(
+  [class*="border-slate-800"],
+  [class*="border-slate-700"],
+  [class*="border-[#1"],
+  [class*="border-[#2"],
+  [class*="border-[#0"]
+):not(.fcos-keep-color):not(.fcos-intel-badge) {
+  border-color: var(--line) !important;
+}
+
+/* 3-Tier Light-Mode Typography Hierarchy (inherits var(--fg-1) from body; zero universal `*` selector) */
+html.theme-light,
+html.theme-light body {
+  color: var(--fg-1);
+}
+
+html.theme-light :is(
+  [class*="text-white"],
+  [class*="text-slate-100"],
+  [class*="text-slate-200"],
+  [class*="text-[#ebf0f6]"],
+  [class*="text-[#E6F1FF]"],
+  [class*="text-[#E2ECF7]"],
+  [class*="text-[#e2e8f0]"]
+):not(.fcos-keep-color):not(.fcos-intel-badge) {
+  color: var(--fg-1) !important;
+}
+
+html.theme-light :is(
+  [class*="text-slate-300"],
+  [class*="text-[#D7E2EC]"],
+  [class*="text-[#CBD5E1]"]
+):not(.fcos-keep-color) {
+  color: var(--fg-2) !important;
+}
+
+html.theme-light :is(
+  [class*="text-slate-400"],
+  [class*="text-slate-500"],
+  [class*="text-[#8295A8]"],
+  [class*="text-[#94A3B8]"],
+  [class*="text-[#94A8BE]"],
+  [class*="text-[#9fb0c6]"],
+  [class*="text-[#8ea1b8]"]
+):not(.fcos-keep-color) {
+  color: var(--fg-3) !important;
+}
+
+/* Preserve WCAG-AA (>= 6.5:1) Institutional Semantic Accent Hues in Light Mode — covers 100/200/300/400 */
+html.theme-light :is(
+  [class*="text-[#00D9FF]"],
+  [class*="text-[#7cc0ff]"],
+  [class*="text-cyan-100"],
+  [class*="text-cyan-200"],
+  [class*="text-cyan-300"],
+  [class*="text-cyan-400"],
+  [class*="text-sky-100"],
+  [class*="text-sky-200"],
+  [class*="text-sky-300"],
+  [class*="text-sky-400"],
+  [class*="text-blue-100"],
+  [class*="text-blue-200"],
+  [class*="text-blue-300"],
+  [class*="text-blue-400"]
+):not(.fcos-keep-color) {
+  color: #1d4ed8 !important;
+}
+
+html.theme-light :is(
+  [class*="text-[#00E5A8]"],
+  [class*="text-emerald-100"],
+  [class*="text-emerald-200"],
+  [class*="text-emerald-300"],
+  [class*="text-emerald-400"],
+  [class*="text-green-100"],
+  [class*="text-green-200"],
+  [class*="text-green-300"],
+  [class*="text-green-400"],
+  [class*="text-teal-200"],
+  [class*="text-teal-300"],
+  [class*="text-teal-400"]
+):not(.fcos-keep-color) {
+  color: #047857 !important;
+}
+
+html.theme-light :is(
+  [class*="text-[#FFB547]"],
+  [class*="text-amber-100"],
+  [class*="text-amber-200"],
+  [class*="text-amber-300"],
+  [class*="text-amber-400"],
+  [class*="text-yellow-100"],
+  [class*="text-yellow-200"],
+  [class*="text-yellow-300"],
+  [class*="text-yellow-400"],
+  [class*="text-orange-200"],
+  [class*="text-orange-300"],
+  [class*="text-orange-400"]
+):not(.fcos-keep-color) {
+  color: #b45309 !important;
+}
+
+html.theme-light :is(
+  [class*="text-[#FF5B6E]"],
+  [class*="text-[#FF526B]"],
+  [class*="text-rose-100"],
+  [class*="text-rose-200"],
+  [class*="text-rose-300"],
+  [class*="text-rose-400"],
+  [class*="text-red-100"],
+  [class*="text-red-200"],
+  [class*="text-red-300"],
+  [class*="text-red-400"]
+):not(.fcos-keep-color) {
+  color: #be123c !important;
+}
+
+html.theme-light :is(
+  [class*="text-[#9575FF]"],
+  [class*="text-[#c4b5fd]"],
+  [class*="text-purple-100"],
+  [class*="text-purple-200"],
+  [class*="text-purple-300"],
+  [class*="text-purple-400"],
+  [class*="text-violet-100"],
+  [class*="text-violet-200"],
+  [class*="text-violet-300"],
+  [class*="text-violet-400"],
+  [class*="text-indigo-200"],
+  [class*="text-indigo-300"],
+  [class*="text-indigo-400"]
+):not(.fcos-keep-color) {
+  color: #6d28d9 !important;
+}
+
+/* Keep White Text Crisp on Saturated Primary Action Buttons in Light Mode */
+html.theme-light :is(
+  [class*="bg-sky-600"],
+  [class*="bg-blue-600"],
+  [class*="bg-[#2563EB]"],
+  [class*="bg-emerald-600"],
+  [class*="bg-rose-600"],
+  [class*="bg-red-600"],
+  [class*="bg-violet-600"],
+  [class*="bg-purple-600"],
+  [class*="bg-cyan-600"],
+  [class*="bg-amber-600"],
+  [class*="bg-indigo-600"]
+) {
+  color: #ffffff !important;
+}
+
+html.theme-light .fcos-keep-color [class*="text-white"] {
+  color: #ffffff !important;
+}
+
+/* Semantic Status & Market Change Colors */
+.fcos-intel-badge {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  border-color: #dc2626 !important;
+}
+
+.fcos-chg-up {
+  color: #34d399 !important;
+}
+
+.fcos-chg-down {
+  color: #f87171 !important;
+}
+
+html.theme-light .fcos-chg-up {
+  color: #15803d !important;
+}
+
+html.theme-light .fcos-chg-down {
+  color: #dc2626 !important;
+}
+
+/* ============================================================================
+   Balanced Institutional Spacing & Breathing Room (respects view-level Tailwind gaps)
+   ============================================================================ */
+
+aside .flex-col {
+  gap: 6px;
+}
+
+.tabular-nums,
+table td,
+table th {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sleek Low-Noise Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+html.theme-light ::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+html.theme-light ::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28) !important;
+}
+html.theme-light ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.48) !important;
+}
+
+@keyframes fcosFlowDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.fcos-beam-flow {
+  animation: fcosFlowDash 0.9s linear infinite;
+}

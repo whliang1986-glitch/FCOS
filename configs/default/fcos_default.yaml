@@ -1,0 +1,250 @@
+# FCOS 默认配置（符合《FCOS 项目开发计划书 v3.1》）
+# 涵盖：research_universes, scan_jobs, scoring_rules, budgets, model_routes, forecast_jobs
+
+version: "3.1"
+
+research_universes:
+  core_us_equity:
+    name: "FCOS 核心美股与全球半导体/资源研究宇宙（109 标的）"
+    enabled: true
+    seed_file: "docs/universe/seed_109_resolved.yaml"
+    taxonomy_file: "docs/universe/taxonomy_tags.yaml"
+    tiers:
+      T1:
+        description: "深度研究与供应链种子图覆盖标的"
+        min_assets: 15
+        max_assets: 30
+        scan_priority: 1
+      T2:
+        description: "常规跟踪标的（EDGAR + 每日主题搜索，S1/S2 触发深度分析）"
+        min_assets: 50
+        max_assets: 100
+        scan_priority: 2
+      T3:
+        description: "市场上下文、Beta 剥离对照与 F1 指数/ETF 预测标的"
+        min_assets: 4
+        max_assets: 20
+        scan_priority: 3
+        benchmark_tickers:
+          - SPY
+          - QQQ
+          - DIA
+          - IWM
+          - MAGS
+          - DRAM
+
+scan_jobs:
+  edgar_core_filings:
+    enabled: true
+    source_layer: "L1"
+    provider: "sec_edgar"
+    schedule_cron: "*/15 * * * 1-5"
+    timezone: "America/New_York"
+    target_tiers: ["T1", "T2"]
+    queries: ["10-K", "10-Q", "8-K", "20-F", "6-K", "Form 4"]
+    max_items_per_run: 500
+    max_cost_usd_per_run: 0.0
+
+  fred_macro_release:
+    enabled: true
+    source_layer: "L1"
+    provider: "fred"
+    schedule_cron: "0 */2 * * 1-5"
+    timezone: "America/New_York"
+    target_tiers: ["T3"]
+    queries: ["CPIAUCSL", "PCEPI", "DGS10", "DFF", "PAYEMS"]
+    max_items_per_run: 100
+    max_cost_usd_per_run: 0.0
+
+  industry_rss_feeds:
+    enabled: true
+    source_layer: "L2"
+    provider: "rss"
+    schedule_cron: "*/30 * * * *"
+    timezone: "America/New_York"
+    target_tiers: ["T1", "T2", "T3"]
+    queries: ["semiconductor", "ai_datacenter", "power_grid", "nuclear_smr"]
+    max_items_per_run: 300
+    max_cost_usd_per_run: 0.0
+
+  t1_high_freq_search:
+    enabled: true
+    source_layer: "L3"
+    provider: "tavily"
+    schedule_cron: "0 5,11,17,22 * * *"
+    timezone: "America/New_York"
+    target_tiers: ["T1"]
+    queries: ["earnings guidance", "capex", "supply chain", "export control", "capacity expansion"]
+    max_items_per_run: 150
+    max_cost_usd_per_run: 1.50
+
+  t2_daily_theme_search:
+    enabled: true
+    source_layer: "L3"
+    provider: "tavily"
+    schedule_cron: "30 4 * * 1-5"
+    timezone: "America/New_York"
+    target_tiers: ["T2"]
+    queries: ["material event", "guidance revision", "M&A", "regulatory filing"]
+    max_items_per_run: 100
+    max_cost_usd_per_run: 0.80
+
+  market_premarket_quotes:
+    enabled: true
+    source_layer: "L4"
+    provider: "polygon"
+    schedule_cron: "*/5 4-9 * * 1-5"
+    timezone: "America/New_York"
+    target_tiers: ["T1", "T2", "T3"]
+    queries: ["premarket_ohlcv", "adv20", "krx_fx"]
+    max_items_per_run: 500
+    max_cost_usd_per_run: 0.0
+
+scoring_rules:
+  severity_thresholds:
+    s1_min_score: 85.0
+    s2_min_score: 65.0
+    s3_min_score: 40.0
+    s4_min_score: 0.0
+  evidence_verification:
+    quote_containment_min: 0.90
+    min_independent_sources_for_s1: 2
+    low_evidence_downgrade_hours: 24
+  deduplication:
+    event_cluster_window_hours: 48
+    event_vector_similarity_min: 0.85
+  pricing_state:
+    liquidity_min_pct_adv20: 0.005
+    excess_return_zscore_priced: 2.0
+    excess_return_zscore_partial: 1.0
+    benchmark_default: "SPY"
+
+budgets:
+  daily_limit_usd: 15.0
+  monthly_limit_usd: 300.0
+  per_task_limit_usd: 2.5
+  s1_reserve_ratio: 0.15
+  warning_threshold_ratio: 0.80
+  hard_stop_threshold_ratio: 1.00
+  degrade_pause_tiers: ["T2"]
+
+model_routes:
+  classification_extract:
+    primary_provider: "anthropic"
+    primary_model: "claude-haiku-5-5"
+    fallback_chain:
+      - provider: "anthropic"
+        model: "claude-sonnet-5-5"
+    prompt_caching_enabled: true
+    three_block_cache_order: true
+    temperature: 0.0
+    max_tokens: 1500
+    timeout_seconds: 30
+
+  entity_disambiguation:
+    primary_provider: "anthropic"
+    primary_model: "claude-sonnet-5-5"
+    fallback_chain:
+      - provider: "openai"
+        model: "gpt-4o"
+    prompt_caching_enabled: true
+    three_block_cache_order: true
+    temperature: 0.0
+    max_tokens: 2048
+    timeout_seconds: 45
+
+  sciie_candidate_extract:
+    primary_provider: "anthropic"
+    primary_model: "claude-sonnet-5-5"
+    fallback_chain:
+      - provider: "anthropic"
+        model: "claude-opus-5-5"
+    prompt_caching_enabled: true
+    three_block_cache_order: true
+    temperature: 0.0
+    max_tokens: 4096
+    timeout_seconds: 60
+
+  pricing_attribution:
+    primary_provider: "anthropic"
+    primary_model: "claude-sonnet-5-5"
+    fallback_chain: []
+    prompt_caching_enabled: true
+    three_block_cache_order: false
+    temperature: 0.1
+    max_tokens: 2048
+    timeout_seconds: 45
+
+  s1_deep_analysis:
+    primary_provider: "anthropic"
+    primary_model: "claude-opus-5-5"
+    fallback_chain:
+      - provider: "anthropic"
+        model: "claude-sonnet-5-5"
+    prompt_caching_enabled: true
+    three_block_cache_order: false
+    temperature: 0.1
+    max_tokens: 6000
+    timeout_seconds: 120
+
+  premarket_forecast:
+    primary_provider: "anthropic"
+    primary_model: "claude-opus-5-5"
+    fallback_chain: []
+    prompt_caching_enabled: true
+    three_block_cache_order: false
+    temperature: 0.1
+    max_tokens: 4096
+    timeout_seconds: 120
+
+  independent_review:
+    primary_provider: "anthropic"
+    primary_model: "claude-opus-5-5"
+    fallback_chain: []
+    prompt_caching_enabled: false
+    three_block_cache_order: false
+    temperature: 0.0
+    max_tokens: 4096
+    timeout_seconds: 90
+
+forecast_jobs:
+  f1_index_etf_premarket:
+    enabled: true
+    stage: "F1"
+    schedule_cron: "30 8 * * 1-5"
+    timezone: "America/New_York"
+    target_tiers: ["T3"]
+    target_tickers: ["SPY", "QQQ", "IWM", "DRAM"]
+    horizon_trading_days: [1, 5]
+    require_sciie_evidence: false
+    enforce_anti_lookahead: true
+    naive_benchmark_ticker: "SPY"
+
+  f2_t1_equity_event_impact:
+    enabled: false
+    stage: "F2"
+    schedule_cron: "35 8 * * 1-5"
+    timezone: "America/New_York"
+    target_tiers: ["T1"]
+    target_tickers: []
+    horizon_trading_days: [1, 5, 20]
+    require_sciie_evidence: true
+    enforce_anti_lookahead: true
+    naive_benchmark_ticker: "SPY"
+
+quant_experiments:
+  shadow_mode_enabled: true
+  beta_estimator: "static"
+  beta_min_observations: 20
+  beta_rolling_window: 60
+  beta_shrinkage_prior: 1.0
+  kalman_process_noise_q: 0.0001
+  kalman_obs_noise_r: 0.001
+  regime_vol_window: 252
+  regime_ewma_span: 20
+  hmm_enabled_in_shadow: true
+  hmm_n_states: 3
+  amihud_self_quantile_window: 60
+  amihud_spike_quantile: 0.95
+  calibration_min_ess: 60
+  calibration_min_total_samples: 150
